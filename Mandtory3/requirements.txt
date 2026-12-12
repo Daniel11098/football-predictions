@@ -1,4 +1,5 @@
 scikit-learn==1.9.1
+xgboost-cpu==3.4.1
 flask
 flask-restful
 pandas

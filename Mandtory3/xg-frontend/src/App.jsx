@@ -5,7 +5,7 @@ import Derived from './components/Derived.jsx'
 import ShotForm from './components/ShotForm.jsx'
 import ThresholdPanel from './components/ThresholdPanel.jsx'
 import Importance from './components/Importance.jsx'
-import { fetchOptions, fetchResults, predict } from './lib/api.js'
+import { fetchModels, fetchOptions, fetchResults, predict } from './lib/api.js'
 import { DEFAULT_FORM, FALLBACK_OPTIONS } from './lib/constants.js'
 import { buildParams, opponentFeatures, shotGeometry } from './lib/features.js'
 
@@ -28,6 +28,8 @@ export default function App() {
   ])
   const [tool, setTool] = useState('shooter')
 
+  const [models, setModels] = useState([])
+  const [model, setModel] = useState('gb')
   const [threshold, setThreshold] = useState(0.25)
   const [results, setResults] = useState(null)
 
@@ -61,15 +63,32 @@ export default function App() {
     }
   }, [])
 
-  // Testresultater og terskeltabell fra backend. Terskelen starter på modellens standardverdi.
+  // Hvilke modeller backend har lastet (Gradient Boosting og XGBoost).
   useEffect(() => {
-    fetchResults()
+    fetchModels()
+      .then((list) => {
+        setModels(list)
+        setModel((m) => (list.some((x) => x.id === m) ? m : (list[0]?.id ?? m)))
+      })
+      .catch(() => setModels([]))
+  }, [])
+
+  // Testresultater og terskeltabell for valgt modell. Terskelen starter på modellens standardverdi.
+  useEffect(() => {
+    let cancelled = false
+    fetchResults(model)
       .then((data) => {
+        if (cancelled) return
         setResults(data)
         setThreshold(data.meta.default_threshold)
       })
-      .catch(() => setResults(null))
-  }, [])
+      .catch(() => {
+        if (!cancelled) setResults(null)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [model])
 
   const onField = (key, value) => setForm((f) => ({ ...f, [key]: value }))
 
@@ -79,7 +98,7 @@ export default function App() {
     () => buildParams(form, shooter, keeper, opponents),
     [form, shooter, keeper, opponents],
   )
-  const params = useMemo(() => ({ ...shotParams, threshold }), [shotParams, threshold])
+  const params = useMemo(() => ({ ...shotParams, threshold, model }), [shotParams, threshold, model])
   const testRow = useMemo(
     () => results?.threshold_table.test.find((r) => Math.abs(r.threshold - threshold) < 0.005) ?? null,
     [results, threshold],
@@ -117,8 +136,17 @@ export default function App() {
       <header className="masthead">
         <h1>xG-kalkulator</h1>
         <p>
-          Plasser et skudd på banen. Modellen din regner ut sjansen for at det ender som mål.
+          Plasser et skudd på banen. Modellen regner ut sjansen for at det ender som mål.
         </p>
+        {models.length > 1 && (
+          <div className="segmented" role="group" aria-label="Velg modell" style={{ marginTop: '1rem' }}>
+            {models.map((m) => (
+              <button key={m.id} type="button" className="seg" aria-pressed={model === m.id} onClick={() => setModel(m.id)}>
+                {m.name}
+              </button>
+            ))}
+          </div>
+        )}
       </header>
 
       <main className="layout">
@@ -174,10 +202,10 @@ export default function App() {
       </main>
 
       <ThresholdPanel results={results} threshold={threshold} onThreshold={setThreshold} />
-      <Importance shotParams={shotParams} />
+      <Importance shotParams={shotParams} model={model} />
 
       <footer className="footer">
-        Modellen er en gradient boosting-klassifiserer trent på Barcelonas-Skudd. xG er sannsynligheten for mål.
+        Modellen er en {models.find((m) => m.id === model)?.name ?? 'gradient boosting'}-klassifiserer trent på Barcelonas-Skudd. xG er sannsynligheten for mål.
       </footer>
     </div>
   )

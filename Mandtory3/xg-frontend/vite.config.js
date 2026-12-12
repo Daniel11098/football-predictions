@@ -1,8 +1,8 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// Alt som starter med /api sendes videre til Flask-serveren din på port 5000.
-// Da slipper du CORS-oppsett i backend mens du utvikler.
+// Alt som starter med /api sendes videre til Flask-serveren på port 5000.
+// Da trengs det ikke CORS-oppsett i backend under utvikling.
 export default defineConfig({
   plugins: [react()],
   server: {

@@ -64,14 +64,16 @@ function Pdp({ feature, curve, marker }) {
   )
 }
 
-export default function Importance({ shotParams }) {
+export default function Importance({ shotParams, model }) {
   const [data, setData] = useState(undefined) // undefined = laster, null = mangler
   const [error, setError] = useState(null)
   const [tab, setTab] = useState('permutation')
 
   useEffect(() => {
-    fetchImportance().then(setData).catch((e) => setError(e.message))
-  }, [])
+    setData(undefined)
+    setError(null)
+    fetchImportance(model).then(setData).catch((e) => setError(e.message))
+  }, [model])
 
   return (
     <section className="panel" aria-labelledby="importance-heading">

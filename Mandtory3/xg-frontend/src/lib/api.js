@@ -9,15 +9,22 @@ export async function fetchOptions() {
   return res.json()
 }
 
-export async function fetchResults() {
-  const res = await fetch(`${BASE}/results`)
+// Hvilke modeller backend har lastet, for eksempel Gradient Boosting og XGBoost.
+export async function fetchModels() {
+  const res = await fetch(`${BASE}/models`)
+  if (!res.ok) throw new ApiError(`models ${res.status}`)
+  return res.json()
+}
+
+export async function fetchResults(model) {
+  const res = await fetch(`${BASE}/results?model=${model}`)
   if (!res.ok) throw new ApiError(`results ${res.status}`)
   return res.json()
 }
 
 // 404 betyr at importance-dataene ikke er lagt inn i model_results.json ennå.
-export async function fetchImportance() {
-  const res = await fetch(`${BASE}/importance`)
+export async function fetchImportance(model) {
+  const res = await fetch(`${BASE}/importance?model=${model}`)
   if (res.status === 404) return null
   if (!res.ok) throw new ApiError(`importance ${res.status}`)
   return res.json()

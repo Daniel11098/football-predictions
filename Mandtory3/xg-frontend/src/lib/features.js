@@ -2,7 +2,7 @@
 // på x = 120 med stolpene på y = 36 og y = 44. Formlene for avstand og vinkler
 // er sjekket mot de fem første radene i XG_Features.csv (se test/check-features.mjs).
 //
-// Antagelser som IKKE er sjekket mot datasettet ditt:
+// Antagelser som ikke er verifisert mot datasettet:
 //  - motstandere telles uten keeper
 //  - grensene for avstandsgruppene er: <= 2,5 / > 2,5 til 5 / > 5 til 10
 //  - skuddtrekanten er trekanten mellom skytter og de to stolpene
