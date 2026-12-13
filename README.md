@@ -108,8 +108,9 @@ Navnene på de 31 featurene står i `feature_names` i `football_prediction_backe
 ```
 Mandtory3/
 ├── football_prediction_backend.py        Flask-API
-├── footballPredictionBestModel.ipynb     Gradient Boosting: trening, kalibrering, evaluering
-├── XGBoostBestModel.ipynb                XGBoost: trening, kalibrering, evaluering
+├── BestModels/
+│   ├── GradientBoosBestModel.ipynb       Gradient Boosting: trening, kalibrering, evaluering
+│   └── XGBoostBestModel.ipynb            XGBoost: trening, kalibrering, evaluering
 ├── GB_XG_model.pickle                    Trent og kalibrert Gradient Boosting
 ├── XGB_XG_model.pickle                   Trent og kalibrert XGBoost
 ├── model_results.json                    Resultater og importance (Gradient Boosting), lest av API-et
@@ -117,7 +118,8 @@ Mandtory3/
 ├── requirements.txt
 ├── data/xG_Features.csv                  Skuddene modellene er trent på
 ├── xg-frontend/                          React-appen (Vite)
-├── etikk_rapport_xg.pdf                  Rapport om etikk, pålitelighet og bruk
+├── Etikk_rapport_xG.pdf                  Rapport om etikk, pålitelighet og bruk
+└── docs/demo.gif
 └── docs/demo.gif
 ```
 
