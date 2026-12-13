@@ -115,7 +115,7 @@ Mandtory3/
 ├── model_results.json                    Resultater og importance (Gradient Boosting), lest av API-et
 ├── model_results_xgb.json                Resultater og importance (XGBoost), lest av API-et
 ├── requirements.txt
-├── data/XG_Features.csv                  Skuddene modellene er trent på
+├── data/xG_Features.csv                  Skuddene modellene er trent på
 ├── xg-frontend/                          React-appen (Vite)
 ├── etikk_rapport_xg.pdf                  Rapport om etikk, pålitelighet og bruk
 └── docs/demo.gif
