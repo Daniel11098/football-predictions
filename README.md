@@ -76,6 +76,21 @@ npm run dev
 
 > Pickle-filene krever de samme pakkeversjonene som modellene ble trent med. De er låst i `requirements.txt` (scikit-learn 1.9.1 og xgboost-cpu 3.4.1). Backenden definerer også klassen `ThresholdClassifier`, som pickle-filene trenger for å laste modellene. Hvis en av modellfilene mangler, hopper backenden over den modellen og kjører med den andre.
 
+## Mandtory2: datainnhenting, EDA og modeller
+
+Den endelige leveringen for Mandtory2 består av to notebooks:
+
+| Notebook | Innhold |
+|---|---|
+| `Mandtory2/EDA.ipynb` | Utforskende dataanalyse av skuddene |
+| `Mandtory2/EnsemblesAndAnns.ipynb` | Modellering og sammenligning av ensemble-modeller og nevrale nett |
+
+Resten av mappen er støtte og tidligere arbeid:
+
+- `Mandtory2/scrapingStatsBombData/StatsBombEventsBarcelona.ipynb` henter hendelsesdata for Barcelona fra StatsBomb.
+- `Mandtory2/Mandtory2FirstTry/Ensemble_Models_And_Ann.ipynb` er første forsøk på modelleringen. Den er tatt vare på med kjøringene og er ikke en del av den endelige leveringen.
+- `Mandtory2/barcelona_shots.csv` og `Mandtory2/data/` inneholder dataene.
+
 ## API
 
 | Endepunkt | Beskrivelse |
